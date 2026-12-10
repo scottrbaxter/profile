@@ -54,6 +54,17 @@ rm ~/.config/nvim && mkdir ~/.config/nvim
 - `<space>W` → windows submenu (which-key group, moved from `<leader>w` to avoid conflict)
 - `timeoutlen=500` (was 10 in old config; improves responsiveness for all `<leader>` mappings)
 
+## Sidebar width
+
+- Controlled by `signcolumn` and `foldcolumn` options in `lua/config/options.lua`
+- `signcolumn = "auto"` - automatically adjusts width based on content (narrowest when empty, expands for signs)
+- `signcolumn = "number"` - combines signs with line numbers (may still have padding)
+- `signcolumn = "no"` - hides sign column completely (narrowest, but no git/diagnostic signs)
+- `foldcolumn = "0"` - hides fold column completely (use string "0", not number 0)
+- Line numbers width is determined by the maximum line number in the file
+- Git signs, diagnostics, and other plugins may add width when active
+- Current setting: `signcolumn = "auto"` for narrowest sidebar that expands only when signs are present
+
 ## Colorscheme
 
 - Custom LazyVim colorscheme based on space-vim-theme dark colors

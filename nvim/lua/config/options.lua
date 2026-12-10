@@ -33,6 +33,13 @@ vim.opt.backspace = "indent,eol,start"
 vim.opt.number = true
 vim.opt.relativenumber = false
 
+-- Narrow the sidebar: control sign column and fold column width
+-- signcolumn: "no" = hidden, "auto" = auto-width, "yes" = fixed width, "number" = combined with line numbers
+vim.opt.signcolumn = "auto"
+-- foldcolumn: number of columns for folding (0 = hidden)
+-- Note: foldcolumn behavior varies by Neovim version; 0 should hide it
+vim.opt.foldcolumn = "0"
+
 -- was: set list lcs=eol:¬,tab:▸\- (final effective value in the old config;
 -- the intermediate trail/extends/precedes settings were overwritten by the last `set`)
 vim.opt.listchars = { eol = "¬", tab = "▸-" }
