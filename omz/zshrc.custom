@@ -396,6 +396,9 @@ fi
 # oracle cloud oci completion
 fpath=(/opt/homebrew/share/zsh/site-functions $fpath)
 
+# chromeless completion
+command -v chromeless &>/dev/null && source <(chromeless completion --shell zsh)
+
 # vscodium
 if command -v codium &> /dev/null && ! command -v code &> /dev/null; then
   alias code='codium'
