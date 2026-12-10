@@ -20,7 +20,10 @@ vim.opt.backspace = "indent,eol,start"
 vim.opt.listchars = { eol = "¬", tab = "▸-" }
 
 -- was: vim.opt.timeoutlen = 10
-vim.opt.timeoutlen = 10
+-- NOTE: 10ms is too short for human typing; <space>w and other <leader> mappings
+-- fail because vim processes <space> as cursor-right before the next key arrives.
+-- 500ms is comfortable for most users while still feeling responsive.
+vim.opt.timeoutlen = 500
 
 -- was: vim.opt.foldmethod = "indent" / vim.opt.foldenable = false
 vim.opt.foldmethod = "indent"

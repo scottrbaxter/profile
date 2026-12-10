@@ -37,7 +37,8 @@ vim.keymap.set("n", "<space>Q", "<cmd>q!<CR>", { desc = "Quit!" })
 vim.keymap.set("n", "Q", "<cmd>q<CR>", { desc = "Quit" })
 
 -- was: nmap <space>w :w<CR>
-vim.keymap.set("n", "<space>w", "<cmd>w<CR>", { desc = "Write" })
+-- NOTE: no desc — prevents which-key from creating a "Write" group at <leader>w
+vim.keymap.set("n", "<space>w", "<cmd>w<CR>")
 
 -- was: nmap <Up> <Up>^ / nmap <Down> <Down>^
 vim.keymap.set("n", "<Up>", "<Up>^", { desc = "Up + first non-blank" })
@@ -92,8 +93,12 @@ vim.keymap.set("x", "S", function()
 end, { desc = "Surround selection (prompt)" })
 
 -- was: nmap <silent> <F3> :set invwrap<CR>:set wrap?<CR> / nmap W (same)
+-- NOTE: `W` was a wrap-toggle in the old config, but wrap is already on <F3>,
+-- so `W` is repurposed for save (per user request). <space>w also triggers
+-- LazyVim's which-key "windows" group, which is why plain `W` is preferred.
 vim.keymap.set("n", "<F3>", "<cmd>set invwrap<CR><cmd>set wrap?<CR>", { desc = "Toggle wrap" })
-vim.keymap.set("n", "W", "<cmd>set invwrap<CR><cmd>set wrap?<CR>", { desc = "Toggle wrap" })
+-- NOTE: `W` mapping removed — user wants <space>W for windows submenu (via which-key.lua),
+-- and <space>w for save. No cross-over.
 
 -- was: nmap <silent> t :Trouble document_diagnostics<CR>
 -- NOTE: bare `t` shadows till-char motions (t/T) in normal mode, as before.

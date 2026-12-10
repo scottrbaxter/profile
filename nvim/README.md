@@ -40,3 +40,9 @@ rm ~/.config/nvim && mkdir ~/.config/nvim
 - `nmap gg gg^`, `nmap v ve` (intentional per old config)
 - `tfvars` filetype maps to `conf`
 - prettier `--print-width=100` (old config had invalid `--print-with`)
+
+## Keybinding notes
+
+- `<space>w` → save (appears in which-key menu as "Save file"; always works regardless of delay)
+- `<space>W` → windows submenu (which-key group, moved from `<leader>w` to avoid conflict)
+- `timeoutlen=500` (was 10 in old config; improves responsiveness for all `<leader>` mappings)
