@@ -1,0 +1,50 @@
+-- Options migrated from LunarVim config (~/.config/lvim/config.lua)
+-- Each section notes the original lvim setting it replaces.
+
+-- was: vim.cmd "set iskeyword+=-"
+vim.opt.iskeyword:append("-")
+
+-- was: vim.cmd "set whichwrap=b,s" (do not wrap cursor)
+vim.opt.whichwrap = "b,s"
+
+-- was: set nowrap / set tabstop=2 / set shiftwidth=2 / set expandtab / set list
+vim.opt.wrap = false
+vim.opt.tabstop = 2
+vim.opt.shiftwidth = 2
+vim.opt.expandtab = true
+vim.opt.list = true
+vim.opt.backspace = "indent,eol,start"
+
+-- was: set list lcs=eol:¬,tab:▸\- (final effective value in the old config;
+-- the intermediate trail/extends/precedes settings were overwritten by the last `set`)
+vim.opt.listchars = { eol = "¬", tab = "▸-" }
+
+-- was: vim.opt.timeoutlen = 10
+vim.opt.timeoutlen = 10
+
+-- was: vim.opt.foldmethod = "indent" / vim.opt.foldenable = false
+vim.opt.foldmethod = "indent"
+vim.opt.foldenable = false
+
+-- was: vim.diagnostic.config({ virtual_text = false })
+-- line diagnostics will not auto display; use <space>t (Trouble) or gl
+vim.diagnostic.config({ virtual_text = false })
+
+-- was: lvim.format_on_save = false
+vim.g.autoformat = false
+
+-- was: lvim.transparent_window = true
+-- LazyVim equivalent: floating window transparency is handled per-plugin
+-- (neo-tree/noice). Nothing global to set; see editor.lua if unwanted borders appear.
+
+-- was: lvim.colorscheme = "space-vim-custom"
+-- handled in lua/plugins/colorscheme.lua
+
+-- was: lvim.builtin.illuminate.active = false
+-- LazyVim does not ship illuminate, so nothing to disable.
+
+-- was: let g:gitblame_enabled = 0
+-- git-blame.nvim dropped; LazyVim ships gitsigns (blame via :Gitsigns blame_line)
+
+-- was: lvim.builtin.lualine.style = "default"
+-- LazyVim configures lualine sections itself; see lua/plugins/lualine.lua for the theme.

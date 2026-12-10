@@ -234,9 +234,10 @@ shellcheck_lookup(){
 }
 
 # aliases
-if [ -x "$(command -v lvim)" ]; then
-    EDITOR="lvim"; export EDITOR
-elif [ -x "$(command -v nvim)" ]; then
+# if [ -x "$(command -v lvim)" ]; then
+#     EDITOR="lvim"; export EDITOR
+# elif [ -x "$(command -v nvim)" ]; then
+if [ -x "$(command -v nvim)" ]; then
     EDITOR="nvim"; export EDITOR
 fi
 alias vim='$EDITOR'
