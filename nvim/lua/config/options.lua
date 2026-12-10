@@ -15,6 +15,10 @@ vim.opt.expandtab = true
 vim.opt.list = true
 vim.opt.backspace = "indent,eol,start"
 
+-- Line numbers: show absolute line numbers (not relative)
+vim.opt.number = true
+vim.opt.relativenumber = false
+
 -- was: set list lcs=eol:¬,tab:▸\- (final effective value in the old config;
 -- the intermediate trail/extends/precedes settings were overwritten by the last `set`)
 vim.opt.listchars = { eol = "¬", tab = "▸-" }
