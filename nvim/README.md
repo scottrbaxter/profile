@@ -46,3 +46,14 @@ rm ~/.config/nvim && mkdir ~/.config/nvim
 - `<space>w` → save (appears in which-key menu as "Save file"; always works regardless of delay)
 - `<space>W` → windows submenu (which-key group, moved from `<leader>w` to avoid conflict)
 - `timeoutlen=500` (was 10 in old config; improves responsiveness for all `<leader>` mappings)
+
+## Colorscheme background
+
+- The `space-vim-custom` colorscheme has a `s:colors` table that overrides certain 256-color codes
+- `lua/config/colorscheme-override.lua` forces the editor background to `#1c1c1c` (dark grey) via deferred highlight override
+- Sidebar colors (LineNr, SignColumn) remain unchanged from the original colorscheme
+- Adjust the hex color in `colorscheme-override.lua` to change the background darkness:
+  - `#080808` = very dark (near black)
+  - `#121212` = dark
+  - `#1c1c1c` = dark grey (current)
+  - `#262626` = medium-dark (original default)
