@@ -33,6 +33,13 @@ rm ~/.config/nvim && mkdir ~/.config/nvim
 - shell: `shellcheck` (brew), `shfmt` (brew)
 - treesitter parsers compile with the `tree-sitter` CLI (brew)
 
+## Linting
+
+- Lua: `lua_ls` (configured via `.luarc.json` to recognize plugin globals: vim, MiniComment, MiniSurround, Snacks)
+- Python: `ruff` (configured via `_ruff.toml`)
+- Shell: `shellcheck` (severity=warning)
+- Run linters manually: `:Lint` (nvim-lint) or `:lua require('lint').try_lint()`
+
 ## Known quirks preserved from the old config
 
 - `nmap q :q` shadows macro recording in normal mode
