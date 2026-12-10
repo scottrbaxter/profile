@@ -5,6 +5,16 @@
 -- Lower values = darker background. 234 = #212026 (darkest available)
 vim.g.space_vim_dark_background = 234
 
+-- Enable dark background for proper color rendering
+vim.o.background = "dark"
+
+-- Transparency settings (LazyVim uses pumblend for popup transparency)
+-- Set to 0 for no transparency, or adjust for desired blend effect
+-- LunarVim had lvim.transparent_window = true, which maps to winblend/pumblend
+-- Values: 0 = opaque, 100 = fully transparent, 10-30 = subtle transparency
+-- vim.opt.pumblend = 20  -- Popup blend (subtle transparency)
+-- vim.opt.winblend = 20  -- Window blend (subtle transparency for floating windows)
+
 -- was: vim.cmd "set iskeyword+=-"
 vim.opt.iskeyword:append("-")
 

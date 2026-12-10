@@ -63,4 +63,4 @@ rm ~/.config/nvim && mkdir ~/.config/nvim
 - Lualine theme uses LazyVim defaults (can be customized in `lua/plugins/lualine.lua` if needed)
 - To adjust colors, edit the `colors` table in `lua/plugins/colorscheme.lua`
 - Background darkness: controlled by `vim.g.space_vim_dark_background` in `lua/config/options.lua` (234 = darkest, 235 = default)
-- **Transparency**: controlled by terminal emulator settings, not Neovim. Configure your terminal's transparency/opacity settings to achieve the transparent effect.
+- **Transparency**: Enabled via `lua/config/transparency.lua` which sets the main editor background (`Normal`) to `NONE` to allow terminal transparency to show through. The sidebar and status bar keep their solid backgrounds from the colorscheme for visual separation. Requires terminal transparency to be enabled in your terminal emulator settings (iTerm2, Alacritty, kitty, etc.). The `pumblend` and `winblend` options in `lua/config/options.lua` control popup/floating window transparency separately.
