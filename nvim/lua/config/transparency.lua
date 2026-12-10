@@ -13,7 +13,7 @@ vim.defer_fn(function()
   -- (We don't override them here, so they keep their original colors from the colorscheme)
   
   -- Set other UI elements that should remain visible
-  vim.api.nvim_set_hl(0, "Visual", { bg = "NONE" })
+  -- Note: Visual is NOT overridden here, so it keeps its colorscheme background
   vim.api.nvim_set_hl(0, "Search", { bg = "NONE" })
   vim.api.nvim_set_hl(0, "IncSearch", { bg = "NONE" })
   vim.api.nvim_set_hl(0, "MatchParen", { bg = "NONE" })
