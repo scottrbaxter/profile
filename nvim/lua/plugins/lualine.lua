@@ -48,6 +48,16 @@ return {
           },
         },
       },
+      sections = {
+        lualine_c = {
+          { "filename", path = 1 },
+        },
+        lualine_y = {
+          { "progress", separator = " ", padding = { left = 1, right = 0 } },
+          { "filetype", padding = { left = 1, right = 1 } },
+          { "location", padding = { left = 0, right = 1 } },
+        },
+      },
     },
   },
 }
