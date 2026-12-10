@@ -1,6 +1,10 @@
 -- Options migrated from LunarVim config (~/.config/lvim/config.lua)
 -- Each section notes the original lvim setting it replaces.
 
+-- Colorscheme background: space-vim-custom uses g:space_vim_dark_background (default 235)
+-- Lower values = darker background. 234 = #212026 (darkest available)
+vim.g.space_vim_dark_background = 234
+
 -- was: vim.cmd "set iskeyword+=-"
 vim.opt.iskeyword:append("-")
 

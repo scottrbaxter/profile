@@ -54,13 +54,13 @@ rm ~/.config/nvim && mkdir ~/.config/nvim
 - `<space>W` → windows submenu (which-key group, moved from `<leader>w` to avoid conflict)
 - `timeoutlen=500` (was 10 in old config; improves responsiveness for all `<leader>` mappings)
 
-## Colorscheme background
+## Colorscheme
 
-- The `space-vim-custom` colorscheme has a `s:colors` table that overrides certain 256-color codes
-- `lua/config/colorscheme-override.lua` forces the editor background to `#1c1c1c` (dark grey) via deferred highlight override
-- Sidebar colors (LineNr, SignColumn) remain unchanged from the original colorscheme
-- Adjust the hex color in `colorscheme-override.lua` to change the background darkness:
-  - `#080808` = very dark (near black)
-  - `#121212` = dark
-  - `#1c1c1c` = dark grey (current)
-  - `#262626` = medium-dark (original default)
+- Custom LazyVim colorscheme based on space-vim-theme dark colors
+- Defined in `lua/plugins/colorscheme.lua` using `vim.api.nvim_set_hl`
+- Uses exact color values from `~/development/scottrbaxter/space-vim-theme/colors/space_vim_theme.vim`
+- Includes: background colors, syntax highlighting, UI elements, diagnostics, git signs
+- Lualine theme uses LazyVim defaults (can be customized in `lua/plugins/lualine.lua` if needed)
+- To adjust colors, edit the `colors` table in `lua/plugins/colorscheme.lua`
+- Background darkness: controlled by `vim.g.space_vim_dark_background` in `lua/config/options.lua` (234 = darkest, 235 = default)
+- **Transparency**: controlled by terminal emulator settings, not Neovim. Configure your terminal's transparency/opacity settings to achieve the transparent effect.
