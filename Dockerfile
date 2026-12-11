@@ -108,7 +108,6 @@ RUN git clone https://github.com/asdf-vm/asdf.git ~/.asdf --branch v0.10.2; \
 
 ### Make directories
 RUN mkdir -p \
-  ~/.config/coc \
   ~/.config/nvim \
   ~/.config/yamllint \
   ~/.vim/_temp \

@@ -258,11 +258,14 @@ formatters.setup {
 }
 
 -- set additional linters
+-- $PROFILE_PATH is exported in omz/_zshrc; fall back to the default checkout
+-- location when lvim is launched outside an interactive shell
+local profile_root = os.getenv("PROFILE_PATH") or vim.fn.expand("~/development/profile")
 local linters = require "lvim.lsp.null-ls.linters"
 linters.setup {
   {
     command = "ruff",
-    extra_args = { "--config", "~/development/profile/_ruff.toml"},
+    extra_args = { "--config", profile_root .. "/_ruff.toml"},
     filetypes = { "python" }
   },
   {

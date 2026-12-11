@@ -86,7 +86,6 @@ fi
 if [ -e "$HOME/.asdf/asdf.sh" ]; then
     . "$HOME"/.asdf/asdf.sh
     fpath+=("${ASDF_DIR}/completions")
-    autoload -Uz compinit && compinit
     time_test "[$(basename -- "${(%):-%x}")] loaded asdf"
 fi
 
@@ -235,9 +234,7 @@ shellcheck_lookup(){
 }
 
 # aliases
-if [ -x "$(command -v lvim)" ]; then
-    EDITOR="lvim"; export EDITOR
-elif [ -x "$(command -v nvim)" ]; then
+if [ -x "$(command -v nvim)" ]; then
     EDITOR="nvim"; export EDITOR
 fi
 alias vim='$EDITOR'
@@ -339,6 +336,7 @@ alias kx='kubectx'
   && time_test "[$(basename -- "${(%):-%x}")] loaded helm completion"
 
 # opencode
+OPENCODE_DISABLE_MODELS_FETCH=1
 OPENCODE_DISABLE_AUTOUPDATE=1 # https://github.com/anomalyco/opencode/issues/6984
 _opencode_yargs_completions()
 {
@@ -393,6 +391,12 @@ elif [ -f "${HOME}/.fzf.zsh" ]; then
   source "${HOME}/.fzf.zsh"
 fi
 
+# oracle cloud oci completion
+fpath=(/opt/homebrew/share/zsh/site-functions $fpath)
+
+# chromeless completion
+command -v chromeless &>/dev/null && source <(chromeless completion --shell zsh)
+
 # vscodium
 if command -v codium &> /dev/null && ! command -v code &> /dev/null; then
   alias code='codium'
@@ -409,3 +413,6 @@ time_test "[$(basename -- "${(%):-%x}")] loaded iterm2 shell integration"
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f $PROFILE_PATH/_p10k.zsh ]] || source $PROFILE_PATH/_p10k.zsh
 time_test "[$(basename -- "${(%):-%x}")] p10k loaded"
+
+# single compinit after all fpath additions
+autoload -U compinit && compinit
