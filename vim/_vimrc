@@ -20,10 +20,6 @@ call plug#begin('~/.vim/plugged')
 source $PROFILE_PATH/vim/colorscheme.vim
 " remaining profile plugins
 source $PROFILE_PATH/vim/plugins.vim
-" coc.nvim plugin and config
-if has('nvim')
-  source $PROFILE_PATH/vim/coc.vim
-endif
 
 " Initialize plugin system
 call plug#end()

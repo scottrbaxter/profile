@@ -3,6 +3,10 @@
 -- Note: the python extra also enables the ruff LSP (real-time diagnostics);
 -- the nvim-lint ruff linter below preserves the old lint-on-save behavior.
 
+-- profile repo root: $PROFILE_PATH is exported in omz/_zshrc; fall back to the
+-- default checkout location when nvim is launched outside an interactive shell
+local profile_root = os.getenv("PROFILE_PATH") or vim.fn.expand("~/development/profile")
+
 return {
   {
     "mfussenegger/nvim-lint",
@@ -17,8 +21,9 @@ return {
       linters = {
         ruff = {
           -- was: extra_args = { "--config", "~/development/profile/_ruff.toml" }
-          -- verify at runtime that `ruff --config <path> check ...` is accepted
-          prepend_args = { "--config", vim.fn.expand("~/development/profile/_ruff.toml") },
+          -- resolve the repo root from $PROFILE_PATH so the config path follows
+          -- the checkout location
+          prepend_args = { "--config", profile_root .. "/_ruff.toml" },
         },
         shellcheck = {
           -- was: extra_args = { "--severity", "warning" }
