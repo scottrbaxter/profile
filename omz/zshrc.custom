@@ -274,8 +274,6 @@ alias o='opencode'
 alias oc='opencode --continue'
 alias publicip='dig +short myip.opendns.com @resolver1.opendns.com'
 alias rgl='rg --files-with-matches' # print filenames with contents that match
-alias rgg='rg --files | rg' # match part of filename
-alias rggw='rg --files | rg --word-regexp' # match filenames explicit words
 alias rgw='rg --word-regexp' # match explicit words
 alias rgt='rg --glob' # specify <fileype> then <match>
 alias rgtw='rgw --word-regexp --glob' # specify <fileype> then explicit <match>
@@ -284,6 +282,10 @@ alias scr='screen -dR'
 alias vi='vim'
 alias vv='vim $PROFILE_PATH/vim/config.lua'
 alias zz='vim $PROFILE_PATH/omz/zshrc.custom'
+
+# ripgrep word serch
+rgg() { rg --files "${2:-.}" | rg "$1"; } # match part of filename
+rggw() { rg --files "${2:-.}" | rg --word-regexp "$1"; } # match filenames explicit words
 
 # ansible
 # export ANSIBLE_CONFIG="$PROFILE_PATH/ansible.cfg"
