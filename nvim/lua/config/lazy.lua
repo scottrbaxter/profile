@@ -36,7 +36,7 @@ require("lazy").setup({
     version = false,
   },
   install = { colorscheme = { "space-vim-custom", "habamax" } },
-  checker = { enabled = true },
+  checker = { enabled = false },
   performance = {
     rtp = {
       disabled_plugins = {
