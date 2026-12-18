@@ -282,6 +282,7 @@ alias scr='screen -dR'
 alias vi='vim'
 alias vv='vim $PROFILE_PATH/vim/config.lua'
 alias zz='vim $PROFILE_PATH/omz/zshrc.custom'
+alias ev='NVIM_OFFLINE=1 nvim -i NONE --cmd "set noundofile"'
 
 # ripgrep word serch
 rgg() { rg --files "${2:-.}" | rg "$1"; } # match part of filename

@@ -8,6 +8,9 @@ vim.g.space_vim_dark_background = 234
 -- Enable dark background for proper color rendering
 vim.o.background = "dark"
 
+-- Enable 24-bit true color support for better color rendering
+vim.o.termguicolors = true
+
 -- Transparency settings (LazyVim uses pumblend for popup transparency)
 -- Set to 0 for no transparency, or adjust for desired blend effect
 -- LunarVim had lvim.transparent_window = true, which maps to winblend/pumblend
