@@ -71,6 +71,22 @@
     - {src: 'omz/_zshrc', dest: '.zshrc'}
     - {src: 'yamllint_config', dest: '.config/yamllint/config'}
 
+- name: neovim | create config directory
+  file:
+    path: '$HOME/.config/nvim'
+    state: directory
+
+- name: neovim | symlink lazyvim config
+  file:
+    src: '$HOME/development/profile/nvim/{{ item.src }}'
+    path: '$HOME/.config/nvim/{{ item.dest }}'
+    state: link
+    force: true
+  with_items:
+    - {src: 'init.lua', dest: 'init.lua'}
+    - {src: 'lua', dest: 'lua'}
+    - {src: 'colors', dest: 'colors'}
+
 - name: vim | Vundle Install
   shell: vim -E -s -c "source $HOME/.vimrc" -c PluginInstall -c qa
   register: vundle_install

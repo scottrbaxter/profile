@@ -33,3 +33,24 @@ Run the docker container locally:
 ```
 docker run -it --entrypoint zsh --rm --name profile --hostname profile local/profile
 ```
+
+## Neovim Config
+
+The profile uses [LazyVim](https://www.lazyvim.org/) with lazy.nvim plugin manager.
+
+### Setup (macOS or Linux)
+
+```bash
+mkdir -p ~/.config/nvim
+ln -sf $PROFILE_PATH/nvim/init.lua ~/.config/nvim/init.lua
+ln -sf $PROFILE_PATH/nvim/lua ~/.config/nvim/lua
+ln -sf $PROFILE_PATH/nvim/colors ~/.config/nvim/colors
+```
+
+On first launch, lazy.nvim will bootstrap itself and install plugins automatically.
+
+Or run the setup script:
+
+```bash
+$PROFILE_PATH/scripts/setup-nvim.sh
+```
